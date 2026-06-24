@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    margin:0;
+    background:transparent;
+    overflow:hidden;
+}
+#clock{
+    display:inline-block;
+    padding:12px 24px;
+    border-radius:12px;
+    background:rgba(0,0,0,0.4);
+    color:#fff;
+    font-family:Arial, sans-serif;
+    font-size:72px;
+    font-weight:900;
+    text-shadow:
+      -2px -2px 0 #000,
+       2px -2px 0 #000,
+      -2px  2px 0 #000,
+       2px  2px 0 #000;
+}
+</style>
+</head>
+<body>
+<div id="clock"></div>
+<script>
+function updateClock(){
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    now.toLocaleTimeString('th-TH',{hour12:false});
+}
+setInterval(updateClock,1000);
+updateClock();
+</script>
+</body>
+</html>
